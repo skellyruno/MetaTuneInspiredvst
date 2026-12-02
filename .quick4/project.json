@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "repository": "skellyruno/MetaTuneInspiredvst",
+  "quick4_commit": "e805e0724ac71ddf58d048eaf4817a8f5660dc99",
+  "inspected_commit": "ba3782133a04cf22ccc69087a5da3fd5711ee661",
+  "inspected_cmake_blob": "cc632a45e633462455aba036fa82be2b99ee305f",
+  "mode": "adapter-needed",
+  "profile": null,
+  "target": null,
+  "option": null,
+  "juce_tag": null,
+  "verification": "preflight-only; native renderer and exact-revision checks required"
+}
