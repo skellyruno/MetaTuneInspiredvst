@@ -3786,7 +3786,7 @@ void MetaTuneInspiredAudioProcessorEditor::mouseDown(const juce::MouseEvent& eve
         if (note>=0)
         {
             const auto strip=licensedWidgetBounds("ToneKeyboard",{165,782,1035,82});
-            if(strip.contains({x,y}))
+            if(strip.contains(x, y))
                 processor.startTonePreview(60+note); // audition, never transpose
             else if(chordSelectMode!=0)
             {

@@ -79,6 +79,7 @@ jobs:
             -o lowvoice_offline_render
           ./lowvoice_offline_render || test "$?" -eq 2
       - name: Upload private-vocal local testing utility (no audio)
+        if: ${{ github.event.repository.private == true }}
         uses: actions/upload-artifact@v4
         with:
           name: MetaTune-Auto-2p5-Offline-Runner-Linux
@@ -111,7 +112,7 @@ jobs:
           & $smoke.FullName $bundle.FullName
           if ($LASTEXITCODE -ne 0) { throw "Native host/visual smoke failed with exit code $LASTEXITCODE" }
       - name: Upload UI snapshots for visual QA
-        if: always()
+        if: ${{ always() && github.event.repository.private == true }}
         uses: actions/upload-artifact@v4
         with:
           name: MetaTune-Auto-2p5-UI-Snapshots
@@ -128,6 +129,7 @@ jobs:
           Compress-Archive -Path $bundle.FullName -DestinationPath $output -Force
           if (-not (Test-Path $output)) { throw 'VST3 2.5ms LAB package creation failed' }
       - name: Publish test VST3 artifact
+        if: ${{ github.event.repository.private == true }}
         uses: actions/upload-artifact@v4
         with:
           name: MetaTune-Auto-2p5-Preview-Windows-x64
@@ -161,6 +163,7 @@ jobs:
           cp "$runner" private_ui_runner/SkellyPrivateUICapture
           tar -czf MetaTune_PrivateUICapture_Linux.tar.gz private_ui_runner
       - name: Publish portable asset-free capture executable
+        if: ${{ github.event.repository.private == true }}
         uses: actions/upload-artifact@v4
         with:
           name: MetaTune-PrivateUICapture-Linux-x64
